@@ -6,7 +6,8 @@
         die;
     }
     if (isset($_GET['id'])) {
-        $updateArr = json_decode(file_get_contents("https://{$_SERVER['HTTP_HOST']}/postArray/api_based/api/read.php?id={$_GET['id']}"), true) ?? NULL;
+        $updateLink = str_replace(basename(__FILE__), "api/read.php?id={$_GET['id']}", "https://{$_SERVER['HTTP_HOST']}{$_SERVER['SCRIPT_NAME']}");
+        $updateArr = json_decode(file_get_contents($updateLink), true) ?? NULL;
     } else if (isset($_GET['ids'])) {
         $fetchDataLink = str_replace('edit.php', 'api/read.php', "https://{$_SERVER['HTTP_HOST']}{$_SERVER['REQUEST_URI']}");
         $updateArr = json_decode(file_get_contents($fetchDataLink), true) ?? NULL;
@@ -21,7 +22,8 @@
             ]
         ];
         $context = stream_context_create($options);
-        $mainOffset = json_decode(file_get_contents("https://{$_SERVER['HTTP_HOST']}/postArray/api_based/api/update.php", false, $context), true)['mainOffset'];
+        $mainOffsetLink = str_replace(basename(__FILE__), 'api/update.php', "https://{$_SERVER['HTTP_HOST']}{$_SERVER['SCRIPT_NAME']}");
+        $mainOffset = json_decode(file_get_contents($mainOffsetLink, false, $context), true)['mainOffset'];
     }
 ?>
 <!DOCTYPE html>
@@ -32,7 +34,7 @@
         <title>POST Array Send</title>
         <link rel="stylesheet" href="assets/css/master.css">
     </head>
-    <body data-http-host="<?php echo $_SERVER['HTTP_HOST']; ?>" data-request-uri="<?php echo $_SERVER['REQUEST_URI']; ?>" data-main-offset="<?php echo $mainOffset; ?>">
+    <body data-http-host="<?php echo $_SERVER['HTTP_HOST']; ?>" data-script-name="<?php echo $_SERVER['SCRIPT_NAME']; ?>" data-file-name="<?php echo basename(__FILE__); ?>" data-main-offset="<?php echo $mainOffset; ?>">
         <?php
             if (isset($_SESSION['edit_success'])) {
                 echo "<div id=data-added>{$_SESSION['edit_success']}</div>";

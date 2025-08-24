@@ -6,12 +6,18 @@ let mainOffset = document.body.dataset.mainOffset;
 let requestOffset = +mainOffset + 1;
 let increasable = true;
 let rowCount = 1;
+// Inner - Start Link Paths
+let httpHost = document.body.dataset.httpHost;
+let scriptName = document.body.dataset.scriptName;
+let fileName = document.body.dataset.fileName;
+let fetchLink = `https://${httpHost}${scriptName}`.replace(fileName, 'api/update.php');
+// Inner - End Link Paths
 // End Global Variables
 // Start Functions
 function addMore() {
     let newRow = document.createElement('div');
     newRow.className = 'row-holder';
-    fetch(`https://localhost/postArray/api_based/api/update.php`, {
+    fetch(fetchLink, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'

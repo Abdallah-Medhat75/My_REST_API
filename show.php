@@ -9,7 +9,7 @@
         <title>Read</title>
         <link rel="stylesheet" href="assets/css/show.css">
     </head>
-    <body>
+    <body data-http-host="<?php echo $_SERVER['HTTP_HOST']; ?>" data-script-name="<?php echo $_SERVER['SCRIPT_NAME']; ?>" data-file-name="<?php echo basename(__FILE__); ?>">
         <?php
             if (isset($_SESSION['delete_success'])) {
                 echo "<div id=data-added>{$_SESSION['delete_success']}</div>";
@@ -31,8 +31,10 @@
             </thead>
             <tbody>
                 <?php
-                    $editLink = "https://{$_SERVER['HTTP_HOST']}/postArray/api_based/edit.php?noRows=1";
-                    $readArr = json_decode(file_get_contents("https://{$_SERVER['HTTP_HOST']}/postArray/api_based/api/read.php"), true);
+                    $editLink = str_replace(basename(__FILE__), 'edit.php?noRows=1', "https://{$_SERVER['HTTP_HOST']}{$_SERVER['SCRIPT_NAME']}");
+                    $readLink = str_replace(basename(__FILE__), 'api/read.php', "https://{$_SERVER['HTTP_HOST']}{$_SERVER['SCRIPT_NAME']}");
+
+                    $readArr = json_decode(file_get_contents($readLink), true);
                     if (isset($readArr['empty'])) {
                         echo "<tr>{$readArr['empty']}</tr>";
                     } else {

@@ -4,8 +4,6 @@ let singleDeletorAnchors = [...document.getElementsByClassName('singleDeletor')]
 let operationsDiv = document.getElementById('operations');
 let deleteButton = document.getElementById('operations').children[0];
 let editingButton = document.getElementById('operations').children[1];
-let deleteLink = 'https://localhost/postArray/api_based/api/delete.php?sep=1';
-let editLink = 'https://localhost/postArray/api_based/edit.php?noRows=1';
 let deletingAnchor = document.getElementById('deletor');
 let editingAnchor = document.getElementById('editor');
 let headRow = document.querySelector('table thead tr');
@@ -14,6 +12,13 @@ let bodyRows = [...document.querySelectorAll('table tbody tr')];
 let editing = true;
 let deleting = true;
 // Inner - End Flags
+// Inner - Start Links
+let httpHost = document.body.dataset.httpHost;
+let scriptName = document.body.dataset.scriptName;
+let fileName = document.body.dataset.fileName;
+let deleteLink = `https://${httpHost}${scriptName}`.replace(fileName, 'api/delete.php?sep=1');
+let editLink = `https://${httpHost}${scriptName}`.replace(fileName, 'edit.php?noRows=1');
+// Inner - End Links
 // End Global Variables
 // Start Functions
 deletingAnchor.onclick = function () {
