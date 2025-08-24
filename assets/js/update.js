@@ -61,5 +61,7 @@ function addMore() {
     })
     .catch(error => console.log({Error: error}));
 }
-addButton.onclick = addMore;
+if (addButton) {
+    addButton.onclick = addMore;
+}
 // End Functions

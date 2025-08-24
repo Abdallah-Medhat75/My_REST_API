@@ -34,7 +34,7 @@
         <title>POST Array Send</title>
         <link rel="stylesheet" href="assets/css/master.css">
     </head>
-    <body data-http-host="<?php echo $_SERVER['HTTP_HOST']; ?>" data-script-name="<?php echo $_SERVER['SCRIPT_NAME']; ?>" data-file-name="<?php echo basename(__FILE__); ?>" data-main-offset="<?php echo $mainOffset; ?>">
+    <body data-http-host="<?php echo $_SERVER['HTTP_HOST']; ?>" data-script-name="<?php echo $_SERVER['SCRIPT_NAME']; ?>" data-file-name="<?php echo basename(__FILE__); ?>" data-main-offset="<?php echo $mainOffset ?? NULL; ?>">
         <?php
             if (isset($_SESSION['edit_success'])) {
                 echo "<div id=data-added>{$_SESSION['edit_success']}</div>";
