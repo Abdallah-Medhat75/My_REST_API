@@ -31,7 +31,7 @@
         die;
     }
     include '../connect.php';
-    if (isset($_GET['deletAll']) && $_GET['deletAll'] == 1) {
+    if (isset($_GET['deletAll']) && $_GET['deleteAll'] == 1) {
         $stmt = $db->query('DELETE FROM users');
         $deleteMessage = ['rows' => "The Number Of Rows Deleted Are: {$stmt->rowCount()}"];
         $_SESSION['delete_success'] = $deleteMessage['rows'];
