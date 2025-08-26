@@ -16,7 +16,8 @@
         $row = $stmt->fetchAll();
         echo json_encode($row);
         exit;
-    } 
+    }
+
     if (isset($_GET['ids'])) { // The Ids Sent As An Array
         $users = [];
         foreach ($_GET['ids'] as $id) {

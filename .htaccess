@@ -4,7 +4,7 @@
     Header set Expires "0"
 </IfModule>
 
-OPTIONS -INDEXES
+Options -Indexes
 ErrorDocument 400 /postArray/api_based/errors/400.html
 ErrorDocument 403 /postArray/api_based/errors/403.html
 ErrorDocument 404 /postArray/api_based/errors/404.html
